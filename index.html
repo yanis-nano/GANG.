@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fallega Gang - عصابة فاليكا</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* الأساسيات */
+      :root {
+        --primary: #008000;
+        --secondary: #000000;
+        --accent: #c0c0c0;
+        --text: #ffffff;
+        --dark-bg: #0a0a0a;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: var(--dark-bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+        background-image: url("https://i.ibb.co/LDXb9h7X/e54ed243-589c-4c86-bd00-b99b20335804.jpg");
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+      }
+
+      /* الشريط العلوي */
+      header {
+        background-color: rgba(10, 10, 10, 0.95);
+        padding: 1rem 2rem;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        border-bottom: 2px solid var(--primary);
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .logo img {
+        height: 60px;
+        filter: drop-shadow(0 0 5px var(--primary));
+      }
+
+      .logo h1 {
+        font-size: 2rem;
+        color: var(--primary);
+        text-shadow: 0 0 10px rgba(0, 128, 0, 0.5);
+        font-weight: bold;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        position: relative;
+        font-size: 1.1rem;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        right: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: width 0.3s;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* قسم البطل */
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 2rem;
+        margin-top: 80px;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        background: rgba(10, 10, 10, 0.7);
+        padding: 3rem;
+        border-radius: 15px;
+        border: 1px solid var(--primary);
+        box-shadow: 0 0 30px rgba(0, 128, 0, 0.3);
+      }
+
+      .hero h2 {
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--primary);
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        color: var(--accent);
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: linear-gradient(90deg, var(--primary), #004d00);
+        color: var(--text);
+        padding: 15px 40px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.2rem;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 15px rgba(0, 128, 0, 0.4);
+        border: 1px solid #004d00;
+        margin: 0 10px;
+        cursor: pointer;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 128, 0, 0.6);
+      }
+
+      .cta-button.secondary {
+        background: linear-gradient(90deg, #333, #000);
+        border: 1px solid #444;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      .cta-button.secondary:hover {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      }
+
+      /* الأقسام العامة */
+      .section {
+        padding: 5rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+        font-size: 2.5rem;
+        position: relative;
+        color: var(--primary);
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        right: 50%;
+        transform: translateX(50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), #004d00);
+        border-radius: 2px;
+      }
+
+      /* قسم القواعد */
+      .rules {
+        background: rgba(20, 20, 20, 0.8);
+        border-radius: 15px;
+        padding: 3rem;
+        margin-top: 2rem;
+        border: 1px solid #333;
+      }
+
+      .rules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .rule-category {
+        background: rgba(30, 30, 30, 0.9);
+        padding: 2rem;
+        border-radius: 10px;
+        border-left: 4px solid var(--primary);
+      }
+
+      .rule-category h3 {
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .rule-category h3 i {
+        font-size: 1.3rem;
+      }
+
+      .rule-list {
+        list-style-type: none;
+      }
+
+      .rule-list li {
+        margin-bottom: 1rem;
+        padding-right: 1rem;
+        position: relative;
+      }
+
+      .rule-list li::before {
+        content: "•";
+        color: var(--primary);
+        font-weight: bold;
+        position: absolute;
+        right: 0;
+      }
+
+      /* قسم القواعد الكاملة */
+      .full-rules {
+        background: rgba(20, 20, 20, 0.8);
+        border-radius: 15px;
+        padding: 3rem;
+        margin-top: 2rem;
+        border: 1px solid #333;
+      }
+
+      .rule-section {
+        margin-bottom: 3rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #333;
+      }
+
+      .rule-section:last-child {
+        border-bottom: none;
+      }
+
+      .rule-section-title {
+        color: var(--primary);
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .rule-item {
+        background: rgba(40, 40, 40, 0.7);
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        border-radius: 8px;
+        border-right: 3px solid var(--primary);
+      }
+
+      .rule-code {
+        color: var(--primary);
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+      }
+
+      .rule-description {
+        color: var(--accent);
+        line-height: 1.6;
+      }
+
+      /* قسم الأعضاء */
+      .members-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .member-card {
+        background: rgba(30, 30, 30, 0.9);
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        border: 2px solid #333;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+
+      .member-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(0, 128, 0, 0.4);
+        border-color: var(--primary);
+      }
+
+      .member-img {
+        height: 220px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        border-bottom: 2px solid var(--primary);
+      }
+
+      .member-info {
+        padding: 1.5rem;
+        text-align: center;
+      }
+
+      .member-info h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+      }
+
+      .member-info .rank {
+        color: var(--accent);
+        font-style: italic;
+        margin-bottom: 1rem;
+        font-size: 1rem;
+      }
+
+      .member-info p {
+        color: #ccc;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      /* قسم الانضمام */
+      .join {
+        text-align: center;
+        background: rgba(20, 20, 20, 0.8);
+        border-radius: 15px;
+        padding: 4rem 2rem;
+        margin-top: 2rem;
+        border: 1px solid #333;
+      }
+
+      .join h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+      }
+
+      .join p {
+        margin-bottom: 2rem;
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        color: var(--accent);
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin: 2rem 0;
+      }
+
+      .social-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        background: rgba(30, 30, 30, 0.9);
+        color: var(--text);
+        border-radius: 50%;
+        font-size: 1.5rem;
+        transition: all 0.3s;
+        text-decoration: none;
+      }
+
+      .social-links a:hover {
+        background: var(--primary);
+        transform: translateY(-5px);
+      }
+
+      /* التذييل */
+      footer {
+        background: rgba(10, 10, 10, 0.95);
+        padding: 3rem 2rem;
+        text-align: center;
+        border-top: 2px solid var(--primary);
+        margin-top: 4rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .footer-logo {
+        font-size: 2rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+
+      .copyright {
+        color: #888;
+        font-size: 0.9rem;
+        margin-top: 2rem;
+      }
+
+      /* التجاوب مع الشاشات */
+      @media (max-width: 768px) {
+        .navbar {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .nav-links {
+          gap: 1rem;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .hero h2 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1.1rem;
+        }
+
+        .cta-buttons {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .cta-button {
+          margin: 0;
+        }
+
+        .members-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .member-card {
+          max-width: 100%;
+        }
+      }
+
+      /* نافذة جديدة */
+      .new-window {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        max-width: 1000px;
+        max-height: 90vh;
+        background: rgba(20, 20, 20, 0.95);
+        border: 2px solid var(--primary);
+        border-radius: 15px;
+        box-shadow: 0 0 30px rgba(0, 128, 0, 0.5);
+        z-index: 2000;
+        display: none;
+        overflow: hidden;
+      }
+
+      .window-header {
+        background: rgba(30, 30, 30, 0.95);
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--primary);
+      }
+
+      .window-title {
+        color: var(--primary);
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 1.8rem;
+        cursor: pointer;
+        transition: color 0.3s;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+      }
+
+      .close-btn:hover {
+        color: var(--primary);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .window-content {
+        padding: 2rem;
+        max-height: calc(90vh - 70px);
+        overflow-y: auto;
+      }
+
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 1999;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- الرأس -->
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <h1>FALLEGA</h1>
+        </div>
+        <div class="nav-links">
+          <a href="#home">الرئيسية</a>
+          <a href="#about">عن العصابة</a>
+          <a href="#" data-window="rules">القواعد</a>
+          <a href="#members">الأعضاء</a>
+          <a href="#join">انضم إلينا</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h2>عصابة فاليكا</h2>
+        <p>
+          أقوى عصابة في عالم الجريمة المنظمة. نحن نسيج واحد، قوة واحدة، مصير
+          واحد.
+        </p>
+        <div class="cta-buttons">
+          <button class="cta-button" data-window="join">انضم إلينا</button>
+          <button class="cta-button secondary" data-window="rules">
+            تعرف على القواعد
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم عن العصابة -->
+    <section class="section" id="about">
+      <h2 class="section-title">عن عصابة فاليكا</h2>
+      <div class="rules">
+        <p>
+          عصابة فاليكا هي واحدة من أقدم وأقوى العصابات الإجرامية في المدينة.
+          تأسست في أوائل التسعينيات، نمت العصابة من مجموعة صغيرة إلى إمبراطورية
+          جريمة منظمة تتحكم في العديد من الأنشطة في المدينة.
+        </p>
+        <br />
+        <p>
+          نحن نؤمن بالولاء والثقة والاحترام كأساس لعلاقاتنا. كل عضو في العصابة
+          هو جزء من نسيجنا، ونحمي بعضنا البعض بأي ثمن.
+        </p>
+        <br />
+        <p>
+          عصابة فاليكا لديها قواعد صارمة وتقاليد متبعة، ونحن نفتخر بتاريخنا
+          وتراثنا. الانضمام إلى العصابة هو شرف ومسؤولية في نفس الوقت.
+        </p>
+      </div>
+    </section>
+
+    <!-- قسم الأعضاء -->
+    <section class="section" id="members">
+      <h2 class="section-title">أعضاء بارزون</h2>
+      <div class="members-grid">
+        <div class="member-card">
+          <div
+            class="member-img"
+            style="
+              background-image: url('https://i.ibb.co/rh8QGf4/IMG-4499.jpg');
+            "
+          ></div>
+          <div class="member-info">
+            <h3>Frank Fallega</h3>
+            <div class="rank">الزعيم</div>
+            <p>
+              مؤسس العصابة وقائدها. يتمتع بحكمة كبيرة وخبرة واسعة في عالم
+              الجريمة المنظمة.
+            </p>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div
+            class="member-img"
+            style="
+              background-image: url('https://i.ibb.co/s9dSKqz7/photo-1677966224407-357b3c9b64b7.jpg');
+            "
+          ></div>
+          <div class="member-info">
+            <h3>Yanis Fallega</h3>
+            <div class="rank">نائب الزعيم</div>
+            <p>
+              الرجل الثاني في العصابة. مسؤول عن العمليات اليومية والتنفيذ
+              الميداني.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الانضمام -->
+    <section class="section" id="join">
+      <div class="join">
+        <h2>انضم إلى عصابة فاليكا</h2>
+        <p>
+          إذا كنت تبحث عن عائلة حقيقية، مكان تنتمي إليه، وكنت مستعدًا لتقديم
+          الولاء والتفاني، فقد وجدت مكانك. انضم إلى عصابة فاليكا وكن جزءًا من
+          إرثنا.
+        </p>
+
+        <div class="social-links">
+          <a
+            href="https://discord.gg/BFu5J8bP"
+            title="الديسكورد"
+            target="_blank"
+            ><i class="fab fa-discord"></i
+          ></a>
+        </div>
+
+        <p style="margin-top: 2rem; color: var(--accent)">
+          للانضمام يرجى استخدام رابط الديسكورد أعلاه
+        </p>
+      </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-logo">FALLEGA</div>
+        <p>عصابة واحدة، قوة واحدة، مصير واحد</p>
+        <p class="copyright">© 2023 Fallega Gang. جميع الحقوق محفوظة.</p>
+      </div>
+    </footer>
+
+    <!-- النوافذ الجديدة -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- نافذة القواعد الكاملة -->
+    <div class="new-window" id="rules-window">
+      <div class="window-header">
+        <div class="window-title">قواعد العصابة الكاملة</div>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div class="window-content">
+        <div class="full-rules">
+          <!-- القسم الأول: القواعد العامة -->
+          <div class="rule-section">
+            <h3 class="rule-section-title">
+              <i class="fas fa-gavel"></i> القواعد العامة
+            </h3>
+
+            <div class="rule-item">
+              <div class="rule-code">G1.1 - ممنوع القتل بدون سبب</div>
+              <div class="rule-description">
+                ممنوع القتل بدون سبب أو تهديد واضح. يُمنع على أعضاء العصابات
+                القتل العشوائي بدون سبب منطقي أو تهديد واضح من الطرف الآخر.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G1.2 - احترام قيمة الحياة</div>
+              <div class="rule-description">
+                يجب على أعضاء العصابات تقدير قيمة حياتهم وحياة الآخرين وعدم
+                التهور في المواقف الخطيرة.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G1.3 - الالتزام بالرول بلاي</div>
+              <div class="rule-description">
+                جميع التحركات والأفعال يجب أن تكون واقعية ومنطقية ومتوافقة مع
+                قواعد اللعب التمثيلي.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G1.4 - قواعد الباندانا والأزياء</div>
+              <div class="rule-description">
+                يُمنع ارتداء الباندانا داخل المدينة، ويُمنع الدخول إلى مناطق
+                الاحتلالات أو السرقات دون ارتداء الباندانا وسكن العصابة.
+              </div>
+            </div>
+          </div>
+
+          <!-- القسم الثاني: قواعد المداهمة -->
+          <div class="rule-section">
+            <h3 class="rule-section-title">
+              <i class="fas fa-shield-alt"></i> قواعد المداهمة
+            </h3>
+
+            <div class="rule-item">
+              <div class="rule-code">G2.1 - مهاجمة الأماكن الحكومية</div>
+              <div class="rule-description">
+                ممنوع مهاجمة أماكن حكومية أو مناطق آمنة بدون إذن من مسئولي
+                العصابات.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G2.2 - الحد الأدنى للمداهمة</div>
+              <div class="rule-description">
+                المداهمة تحتاج على الأقل 4 أفراد من نفس الفصيل بلبس وهوية واضحة.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G2.3 - المدة القصوى للمداهمة</div>
+              <div class="rule-description">
+                المدة القصوى للمداهمة 10 دقائق مع الانسحاب عند الفشل أو فقد
+                السيطرة.
+              </div>
+            </div>
+          </div>
+
+          <!-- القسم الثالث: قواعد السرقات والخطف -->
+          <div class="rule-section">
+            <h3 class="rule-section-title">
+              <i class="fas fa-money-bill-wave"></i> قواعد السرقات والخطف
+            </h3>
+
+            <div class="rule-item">
+              <div class="rule-code">G3.1 - سرقة البقالة</div>
+              <div class="rule-description">
+                سرقة البقالة: على الأقل 2 أو 3 أشخاص مع وسيلة هروب.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G3.2 - الرهائن في سرقة البقالة</div>
+              <div class="rule-description">
+                عند سرقة البقالة يجب أن يكون لديك رهينة واحد على الأقل.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G3.3 - قواعد عدم وجود رهائن</div>
+              <div class="rule-description">
+                في حالة عدم وجود رهائن يحق للشرطة إطلاق النار بعد 10 ثوانٍ.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G3.4 - سرقة الأماكن الكبيرة</div>
+              <div class="rule-description">
+                سرقة الأماكن الكبيرة (بنك/مجوهرات): يجب أن يكون لديك رهينتان على
+                الأقل.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G3.5 - قواعد الإصابة والعلاج</div>
+              <div class="rule-description">
+                عندما تقوم الوحدات الأمنية بالسيطرة على موقع السرقة وتتم إصابتك،
+                يتوجه المسعفون لعلاجك ثم تقوم الوحدات الأمنية باعتقالك.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G3.6 - قواعد الخطف</div>
+              <div class="rule-description">
+                الخطف: على الأقل 3 أشخاص مع سيارة، وممنوع خطف اللاعبين الجدد
+                (أقل من 15 ساعة).
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G3.7 - سرقة الأماكن الكبيرة - العدد</div>
+              <div class="rule-description">
+                سرقة الأماكن الكبيرة (بنك/مجوهرات): على الأقل 4 أشخاص مع وسيلة
+                هروب.
+              </div>
+            </div>
+          </div>
+
+          <!-- القسم الرابع: قواعد الهروب والمطاردة -->
+          <div class="rule-section">
+            <h3 class="rule-section-title">
+              <i class="fas fa-running"></i> قواعد الهروب والمطاردة
+            </h3>
+
+            <div class="rule-item">
+              <div class="rule-code">G4.1 - قواعد الهروب الأولية</div>
+              <div class="rule-description">
+                ممنوع دخول منزل أو مغادرة المدينة فور ارتكاب الجريمة إلا بعد
+                تضليل الشرطة.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G4.2 - الحد الأقصى للمطاردة</div>
+              <div class="rule-description">
+                إذا استمرت المطاردة أكثر من 15 دقيقة، يجب الاستسلام.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G4.3 - الاستسلام الإجباري</div>
+              <div class="rule-description">
+                الاستسلام إجباري إذا تمت محاصرتك.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G4.4 - الهروب للبحر</div>
+              <div class="rule-description">
+                ممنوع الهروب العشوائي للبحر بدون وسيلة نقل مائية جاهزة.
+              </div>
+            </div>
+          </div>
+
+          <!-- القسم الخامس: قواعد التفاوض -->
+          <div class="rule-section">
+            <h3 class="rule-section-title">
+              <i class="fas fa-handshake"></i> قواعد التفاوض
+            </h3>
+
+            <div class="rule-item">
+              <div class="rule-code">G5.1 - الالتزام بالجدية في التفاوض</div>
+              <div class="rule-description">
+                يُمنع العبث أو المزاح أثناء التفاوض، ويجب الالتزام بالجدية
+                والواقعية.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G5.2 - الحد الأقصى لوقت التفاوض</div>
+              <div class="rule-description">
+                الحد الأقصى لوقت التفاوض هو 5 دقائق فقط.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G5.3 - إطلاق النار بعد فشل التفاوض</div>
+              <div class="rule-description">
+                إطلاق النار مسموح بعد 10 ثوانٍ من إعلان فشل التفاوض.
+              </div>
+            </div>
+          </div>
+
+          <!-- القسم السادس: قواعد الحماية والسلوك -->
+          <div class="rule-section">
+            <h3 class="rule-section-title">
+              <i class="fas fa-user-shield"></i> قواعد الحماية والسلوك
+            </h3>
+
+            <div class="rule-item">
+              <div class="rule-code">G6.1 - منع استغلال الثغرات</div>
+              <div class="rule-description">
+                يُمنع استغلال الثغرات أو التحايل في اللعبة.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G6.2 - احترام السيناريوهات</div>
+              <div class="rule-description">
+                يُمنع تخريب السيناريوهات أو إفسادها.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G6.3 - منع التلاعب بالشخصيات</div>
+              <div class="rule-description">
+                يُمنع تغيير الشخصية للهروب أو استخدام وسائل غير منطقية للهروب.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G6.4 - منع الاستفزاز العشوائي</div>
+              <div class="rule-description">
+                يُمنع استفزاز الشرطة بلا سبب منطقي.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G6.5 - حماية المسعفين</div>
+              <div class="rule-description">
+                يُمنع الاعتداء على المسعف ويُمنع استخدام الأسلحة ضده بأي شكل.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G6.6 - حماية المواطنين خارج المدينة</div>
+              <div class="rule-description">
+                يُمنع بشكل عام قتل أي مواطن خارج المدينة داخل وظيفة أو خارج
+                وظيفة إلا بتهديد مسبق قبل القتل، وفي حالة المخالفة يعرضك للسجن
+                الإداري DM.
+              </div>
+            </div>
+          </div>
+
+          <!-- القسم السابع: قواعد الاحتلال والتحالفات -->
+          <div class="rule-section">
+            <h3 class="rule-section-title">
+              <i class="fas fa-flag"></i> قواعد الاحتلال والتحالفات
+            </h3>
+
+            <div class="rule-item">
+              <div class="rule-code">G7.1 - قصر القتال على أعضاء العصابات</div>
+              <div class="rule-description">
+                القتال مقتصر على أعضاء العصابات المشاركة فقط.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">
+                G7.2 - قاعدة فقدان الذاكرة في الاحتلال
+              </div>
+              <div class="rule-description">
+                الميت في القتال لا يعود للموقع (PK لمدة 15 دقيقة).
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G7.3 - قواعد التحالفات</div>
+              <div class="rule-description">
+                يمكن للعصابات التحالف باتفاق رول بلاي، لكن ممنوع القتال لصالح
+                عصابة أخرى.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">
+                G7.4 - منع القتل بالمركبات في الاحتلال
+              </div>
+              <div class="rule-description">
+                يُمنع القتل بالمركبات (VDM) داخل الاحتلال.
+              </div>
+            </div>
+
+            <div class="rule-item">
+              <div class="rule-code">G7.5 - منع الغياب في مناطق الاحتلال</div>
+              <div class="rule-description">
+                يُمنع البقاء في حالة AFK داخل مناطق الاحتلال، والمخالفة تعرّض
+                الفاكشن لإنذار.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- نافذة الانضمام -->
+    <div class="new-window" id="join-window">
+      <div class="window-header">
+        <div class="window-title">انضم إلى عصابة فاليكا</div>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div class="window-content">
+        <h3 style="color: var(--primary); margin-bottom: 1rem">
+          شروط الانضمام
+        </h3>
+        <ul class="rule-list">
+          <li>يجب أن يكون عمرك 18 عامًا أو أكثر</li>
+          <li>الالتزام الكامل بقواعد العصابة</li>
+          <li>الاستعداد لتقديم الولاء المطلق للعصابة</li>
+          <li>القدرة على المشاركة في أنشطة العصابة بانتظام</li>
+          <li>اجتياز فترة الاختبار بنجاح</li>
+        </ul>
+        <p style="margin-top: 1.5rem">
+          للتقديم، يرجى الانضمام إلى سيرفر الديسكورد الرسمي.
+        </p>
+        <a
+          href="https://discord.gg/BFu5J8bP"
+          target="_blank"
+          class="cta-button"
+          style="margin-top: 1.5rem; display: inline-block"
+          >الذهاب إلى الديسكورد</a
+        >
+      </div>
+    </div>
+
+    <script>
+      // التمرير السلس للروابط
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // تأثير التلاشي عند التمرير
+      const fadeElements = document.querySelectorAll(
+        ".member-card, .rule-category"
+      );
+
+      const fadeObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = 1;
+              entry.target.style.transform = "translateY(0)";
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      fadeElements.forEach((el) => {
+        el.style.opacity = 0;
+        el.style.transform = "translateY(20px)";
+        el.style.transition = "opacity 0.5s, transform 0.5s";
+        fadeObserver.observe(el);
+      });
+
+      // تأثير الرأس عند التمرير
+      window.addEventListener("scroll", function () {
+        const header = document.querySelector("header");
+        if (window.scrollY > 100) {
+          header.style.background = "rgba(10, 10, 10, 0.98)";
+        } else {
+          header.style.background = "rgba(10, 10, 10, 0.95)";
+        }
+      });
+
+      // فتح وإغلاق النوافذ الجديدة
+      const overlay = document.getElementById("overlay");
+      const windows = document.querySelectorAll(".new-window");
+      const closeButtons = document.querySelectorAll(".close-btn");
+      const openButtons = document.querySelectorAll("[data-window]");
+
+      function openWindow(windowId) {
+        const window = document.getElementById(`${windowId}-window`);
+        if (window) {
+          window.style.display = "block";
+          overlay.style.display = "block";
+          document.body.style.overflow = "hidden";
+        }
+      }
+
+      function closeAllWindows() {
+        windows.forEach((window) => {
+          window.style.display = "none";
+        });
+        overlay.style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+
+      openButtons.forEach((button) => {
+        button.addEventListener("click", function (e) {
+          e.preventDefault();
+          const windowId = this.getAttribute("data-window");
+          openWindow(windowId);
+        });
+      });
+
+      // فتح نوافذ القواعد من القائمة
+      document.querySelectorAll(".nav-links a[data-window]").forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          const windowId = this.getAttribute("data-window");
+          openWindow(windowId);
+        });
+      });
+
+      closeButtons.forEach((button) => {
+        button.addEventListener("click", closeAllWindows);
+      });
+
+      overlay.addEventListener("click", closeAllWindows);
+
+      // إغلاق النافذة بالضغط على زر Escape
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeAllWindows();
+        }
+      });
+    </script>
+  </body>
+</html>
